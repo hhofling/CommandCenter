@@ -8,15 +8,24 @@ const dashboard: DashboardConfig = {
   title: "Command Center",
 
   widgets: [
-    { id: "clock", type: "clock", title: "Now", size: "m", config: { greetingName: "Henrik" } },
+    { id: "clock", type: "clock", title: "Now", size: "m", config: { greetingName: "Henrik", timeZone: "Europe/Stockholm" } },
     {
       id: "weather",
       type: "weather",
       title: "Weather",
       size: "m",
       refresh: 900,
-      config: { place: "Stockholm", latitude: 59.33, longitude: 18.07 },
+      config: { place: "Sollentuna", latitude: 59.428, longitude: 17.951, timeZone: "Europe/Stockholm" },
     },
+    {
+      id: "stocks",
+      type: "stocks",
+      title: "Aktier",
+      size: "m",
+      refresh: 300,
+      config: { symbols: [{ symbol: "TELIA.ST", name: "Telia" }, { symbol: "^OMX", name: "OMXS30" }] },
+    },
+    { id: "power", type: "power", title: "Elpris", size: "m", refresh: 900, config: { area: "SE3" } },
     { id: "calendar", type: "calendar", title: "Agenda", size: "m", refresh: 300, config: { days: 7, max: 8 } },
     {
       id: "home",
@@ -47,6 +56,7 @@ const dashboard: DashboardConfig = {
       config: {
         max: 8,
         feeds: [
+          { name: "SVT", url: "https://www.svt.se/rss.xml" },
           { name: "BBC", url: "https://feeds.bbci.co.uk/news/world/rss.xml" },
           { name: "Hacker News", url: "https://hnrss.org/frontpage" },
         ],

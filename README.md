@@ -22,6 +22,8 @@ For an always-on wall tablet or home server: `npm run build && npm start`.
 | `weather`  | [Open-Meteo](https://open-meteo.com)     | nothing (set lat/lon)         |
 | `calendar` | Any ICS link (Google, Outlook, iCloud)   | `CALENDAR_ICS_URL`            |
 | `news`     | Any RSS/Atom feeds                       | feed URLs in config           |
+| `stocks`   | Yahoo Finance (delayed), with sparkline  | symbols in config, e.g. `TELIA.ST` |
+| `power`    | [elprisetjustnu.se](https://www.elprisetjustnu.se) spot prices | price area (SE1–SE4) |
 | `home`     | Home Assistant entities, tap to control  | `HA_URL`, `HA_TOKEN`          |
 
 | Action       | Does                                                        |

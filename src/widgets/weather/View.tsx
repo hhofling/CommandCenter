@@ -27,6 +27,9 @@ export function WeatherView({ data }: WidgetViewProps<WeatherData>) {
           <div className="muted">
             {label} · feels {Math.round(data.now.feels)}° · {data.place}
           </div>
+          <div className="muted small">
+            🌅 {data.sun.rise} · 🌇 {data.sun.set} · 💨 {Math.round(data.now.wind)} km/h
+          </div>
         </div>
       </div>
       <div className="weather-days">

@@ -73,3 +73,16 @@ h1 { font-size: 20px; margin: 0; letter-spacing: 0.02em; }
 .tile-icon { font-size: 22px; }
 .tile-name { font-weight: 600; font-size: 14px; }
 .tile-state { color: var(--muted); font-size: 12px; text-transform: capitalize; }
+
+.stock { display: grid; grid-template-columns: 1fr 90px auto; align-items: center; gap: 12px; padding: 8px 0 !important; border-bottom: 1px solid #1f2738; }
+.stock:last-child { border-bottom: none; }
+.stock-name { font-weight: 600; }
+.stock-price { text-align: right; font-variant-numeric: tabular-nums; }
+.spark { width: 90px; height: 30px; }
+.pos { color: var(--ok); }
+.neg { color: var(--bad); }
+
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 70px; margin: 14px 0 8px; }
+.bar { flex: 1; background: #2a3448; border-radius: 2px 2px 0 0; min-width: 3px; }
+.bar.current { background: var(--accent); }
+.bar.cheap { background: var(--ok); }

@@ -6,6 +6,8 @@ export interface WeatherData {
   place: string;
   now: { temp: number; feels: number; code: number; wind: number };
   days: { date: string; min: number; max: number; code: number; rain: number }[];
+  /** Local "HH:MM" for today. */
+  sun: { rise: string; set: string };
 }
 
 /** Open-Meteo: free, no API key. https://open-meteo.com */
@@ -16,7 +18,7 @@ export const weather: WidgetPlugin<WeatherConfig, WeatherData> = {
       latitude: String(latitude),
       longitude: String(longitude),
       current: "temperature_2m,apparent_temperature,weather_code,wind_speed_10m",
-      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset",
       forecast_days: "4",
       timezone: timeZone,
     });
@@ -31,6 +33,7 @@ export const weather: WidgetPlugin<WeatherConfig, WeatherData> = {
         code: j.current.weather_code,
         wind: j.current.wind_speed_10m,
       },
+      sun: { rise: j.daily.sunrise[0].slice(11, 16), set: j.daily.sunset[0].slice(11, 16) },
       days: j.daily.time.map((date: string, i: number) => ({
         date,
         min: j.daily.temperature_2m_min[i],
